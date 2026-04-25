@@ -90,10 +90,15 @@ test:
 #
 production:
   primary: &primary_production
-    <<: *default
+    adapter: postgresql
     database: salary_management_production
-    username: salary_management
-    password: <%= ENV["SALARY_MANAGEMENT_DATABASE_PASSWORD"] %>
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST", "db") %>
+    port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+    encoding: unicode
+    pool: 5
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   cache:
     <<: *primary_production
     database: salary_management_production_cache
